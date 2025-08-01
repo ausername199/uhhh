@@ -1,0 +1,604 @@
+
+
+local TABLE_TableIndirection = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+bit32 = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] = 32;
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"] = 2 ^ TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"];
+bit32.bnot = function(x)
+	x = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	return (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"] - 1) - x;
+end;
+bit32.band = function(x, y)
+	if (y == 255) then
+		return x % 256;
+	end
+	if (y == 65535) then
+		return x % 65536;
+	end
+	if (y == 4294967295) then
+		return x % 4294967296;
+	end
+	x, y = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"], y % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1;
+	for i = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] do
+		local a, b = x % 2, y % 2;
+		x, y = math.floor(x / 2), math.floor(y / 2);
+		if ((a + b) == 2) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.bor = function(x, y)
+	if (y == 255) then
+		return (x - (x % 256)) + 255;
+	end
+	if (y == 65535) then
+		return (x - (x % 65536)) + 65535;
+	end
+	if (y == 4294967295) then
+		return 4294967295;
+	end
+	x, y = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"], y % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1;
+	for i = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] do
+		local a, b = x % 2, y % 2;
+		x, y = math.floor(x / 2), math.floor(y / 2);
+		if ((a + b) >= 1) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.bxor = function(x, y)
+	x, y = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"], y % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1;
+	for i = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] do
+		local a, b = x % 2, y % 2;
+		x, y = math.floor(x / 2), math.floor(y / 2);
+		if ((a + b) == 1) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.lshift = function(x, s_amount)
+	if (math.abs(s_amount) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"]) then
+		return 0;
+	end
+	x = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	if (s_amount < 0) then
+		return math.floor(x * (2 ^ s_amount));
+	else
+		return (x * (2 ^ s_amount)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	end
+end;
+bit32.rshift = function(x, s_amount)
+	if (math.abs(s_amount) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"]) then
+		return 0;
+	end
+	x = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	if (s_amount > 0) then
+		return math.floor(x * (2 ^ -s_amount));
+	else
+		return (x * (2 ^ -s_amount)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	end
+end;
+bit32.arshift = function(x, s_amount)
+	if (math.abs(s_amount) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"]) then
+		return 0;
+	end
+	x = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	if (s_amount > 0) then
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"] = 0;
+		if (x >= (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"] / 2)) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"] - (2 ^ (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] - s_amount));
+		end
+		return math.floor(x * (2 ^ -s_amount)) + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"];
+	else
+		return (x * (2 ^ -s_amount)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	end
+end;
+bit32 = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%1"] = 32;
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"] = 2 ^ TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%1"];
+bit32.bnot = function(x)
+	x = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"];
+	return (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"] - 1) - x;
+end;
+bit32.band = function(x, y)
+	if (y == 255) then
+		return x % 256;
+	end
+	if (y == 65535) then
+		return x % 65536;
+	end
+	if (y == 4294967295) then
+		return x % 4294967296;
+	end
+	x, y = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"], y % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1;
+	for i = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%1"] do
+		local a, b = x % 2, y % 2;
+		x, y = math.floor(x / 2), math.floor(y / 2);
+		if ((a + b) == 2) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.bor = function(x, y)
+	if (y == 255) then
+		return (x - (x % 256)) + 255;
+	end
+	if (y == 65535) then
+		return (x - (x % 65536)) + 65535;
+	end
+	if (y == 4294967295) then
+		return 4294967295;
+	end
+	x, y = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"], y % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1;
+	for i = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%1"] do
+		local a, b = x % 2, y % 2;
+		x, y = math.floor(x / 2), math.floor(y / 2);
+		if ((a + b) >= 1) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.bxor = function(x, y)
+	x, y = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"], y % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1;
+	for i = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%1"] do
+		local a, b = x % 2, y % 2;
+		x, y = math.floor(x / 2), math.floor(y / 2);
+		if ((a + b) == 1) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.lshift = function(x, s_amount)
+	if (math.abs(s_amount) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%1"]) then
+		return 0;
+	end
+	x = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"];
+	if (s_amount < 0) then
+		return math.floor(x * (2 ^ s_amount));
+	else
+		return (x * (2 ^ s_amount)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"];
+	end
+end;
+bit32.rshift = function(x, s_amount)
+	if (math.abs(s_amount) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%1"]) then
+		return 0;
+	end
+	x = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"];
+	if (s_amount > 0) then
+		return math.floor(x * (2 ^ -s_amount));
+	else
+		return (x * (2 ^ -s_amount)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"];
+	end
+end;
+bit32.arshift = function(x, s_amount)
+	if (math.abs(s_amount) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%1"]) then
+		return 0;
+	end
+	x = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"];
+	if (s_amount > 0) then
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"] = 0;
+		if (x >= (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"] / 2)) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"] - (2 ^ (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%1"] - s_amount));
+		end
+		return math.floor(x * (2 ^ -s_amount)) + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"];
+	else
+		return (x * (2 ^ -s_amount)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%1"];
+	end
+end;
+bit32 = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%2"] = 32;
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"] = 2 ^ TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%2"];
+bit32.bnot = function(x)
+	x = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"];
+	return (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"] - 1) - x;
+end;
+bit32.band = function(x, y)
+	if (y == 255) then
+		return x % 256;
+	end
+	if (y == 65535) then
+		return x % 65536;
+	end
+	if (y == 4294967295) then
+		return x % 4294967296;
+	end
+	x, y = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"], y % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1;
+	for i = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%2"] do
+		local a, b = x % 2, y % 2;
+		x, y = math.floor(x / 2), math.floor(y / 2);
+		if ((a + b) == 2) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.bor = function(x, y)
+	if (y == 255) then
+		return (x - (x % 256)) + 255;
+	end
+	if (y == 65535) then
+		return (x - (x % 65536)) + 65535;
+	end
+	if (y == 4294967295) then
+		return 4294967295;
+	end
+	x, y = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"], y % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1;
+	for i = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%2"] do
+		local a, b = x % 2, y % 2;
+		x, y = math.floor(x / 2), math.floor(y / 2);
+		if ((a + b) >= 1) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.bxor = function(x, y)
+	x, y = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"], y % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1;
+	for i = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%2"] do
+		local a, b = x % 2, y % 2;
+		x, y = math.floor(x / 2), math.floor(y / 2);
+		if ((a + b) == 1) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.lshift = function(x, s_amount)
+	if (math.abs(s_amount) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%2"]) then
+		return 0;
+	end
+	x = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"];
+	if (s_amount < 0) then
+		return math.floor(x * (2 ^ s_amount));
+	else
+		return (x * (2 ^ s_amount)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"];
+	end
+end;
+bit32.rshift = function(x, s_amount)
+	if (math.abs(s_amount) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%2"]) then
+		return 0;
+	end
+	x = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"];
+	if (s_amount > 0) then
+		return math.floor(x * (2 ^ -s_amount));
+	else
+		return (x * (2 ^ -s_amount)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"];
+	end
+end;
+bit32.arshift = function(x, s_amount)
+	if (math.abs(s_amount) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%2"]) then
+		return 0;
+	end
+	x = x % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"];
+	if (s_amount > 0) then
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"] = 0;
+		if (x >= (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"] / 2)) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"] - (2 ^ (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%2"] - s_amount));
+		end
+		return math.floor(x * (2 ^ -s_amount)) + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"];
+	else
+		return (x * (2 ^ -s_amount)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%2"];
+	end
+end;
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+bit32 = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] = 32;
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"] = 2 ^ TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"];
+bit32.bnot = function(v10)
+	v10 = v10 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	return (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"] - 1) - v10;
+end;
+bit32.band = function(v11, v12)
+	if (v12 == 255) then
+		return v11 % 256;
+	end
+	if (v12 == 65535) then
+		return v11 % 65536;
+	end
+	if (v12 == 4294967295) then
+		return v11 % 4294967296;
+	end
+	v11, v12 = v11 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"], v12 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1;
+	for v50 = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] do
+		local v51, v52 = v11 % 2, v12 % 2;
+		v11, v12 = math.floor(v11 / 2), math.floor(v12 / 2);
+		if ((v51 + v52) == 2) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.bor = function(v14, v15)
+	if (v15 == 255) then
+		return (v14 - (v14 % 256)) + 255;
+	end
+	if (v15 == 65535) then
+		return (v14 - (v14 % 65536)) + 65535;
+	end
+	if (v15 == 4294967295) then
+		return 4294967295;
+	end
+	v14, v15 = v14 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"], v15 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1;
+	for v54 = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] do
+		local v55, v56 = v14 % 2, v15 % 2;
+		v14, v15 = math.floor(v14 / 2), math.floor(v15 / 2);
+		if ((v55 + v56) >= 1) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.bxor = function(v17, v18)
+	v17, v18 = v17 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"], v18 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1;
+	for v58 = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] do
+		local v59, v60 = v17 % 2, v18 % 2;
+		v17, v18 = math.floor(v17 / 2), math.floor(v18 / 2);
+		if ((v59 + v60) == 1) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.lshift = function(v20, v21)
+	if (math.abs(v21) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"]) then
+		return 0;
+	end
+	v20 = v20 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	if (v21 < 0) then
+		return math.floor(v20 * (2 ^ v21));
+	else
+		return (v20 * (2 ^ v21)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	end
+end;
+bit32.rshift = function(v22, v23)
+	if (math.abs(v23) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"]) then
+		return 0;
+	end
+	v22 = v22 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	if (v23 > 0) then
+		return math.floor(v22 * (2 ^ -v23));
+	else
+		return (v22 * (2 ^ -v23)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	end
+end;
+bit32.arshift = function(v24, v25)
+	if (math.abs(v25) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"]) then
+		return 0;
+	end
+	v24 = v24 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	if (v25 > 0) then
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"] = 0;
+		if (v24 >= (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"] / 2)) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"] - (2 ^ (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] - v25));
+		end
+		return math.floor(v24 * (2 ^ -v25)) + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"];
+	else
+		return (v24 * (2 ^ -v25)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	end
+end;
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"] = {};
+bit32 = {};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] = 99 - 67;
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"] = 2 ^ TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"];
+bit32.bnot = function(v26)
+	v26 = v26 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	return (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"] - (2 - 1)) - v26;
+end;
+bit32.band = function(v27, v28)
+	if (v28 == (149 + 106)) then
+		return v27 % 256;
+	end
+	if (v28 == (86187 - 20652)) then
+		return v27 % (187552 - 122016);
+	end
+	if (v28 == (4294968482 - (1069 + 118))) then
+		return v27 % (4136443022 - -158524274);
+	end
+	v27, v28 = v27 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"], v28 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0 - 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1 - 0;
+	for v62 = 2 - 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] do
+		local v63, v64 = v27 % (621 - (555 + 64)), v28 % (933 - (857 + 74));
+		v27, v28 = math.floor(v27 / (570 - (367 + 201))), math.floor(v28 / (929 - (214 + 713)));
+		if ((v63 + v64) == (1 + 1)) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 2 * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.bor = function(v30, v31)
+	if (v31 == (41 + 214)) then
+		return (v30 - (v30 % 256)) + (1132 - (282 + 595));
+	end
+	if (v31 == (65553 - (10 + 8))) then
+		return (v30 - (v30 % (67173 - (1523 + 114)))) + (65977 - (416 + 26));
+	end
+	if (v31 == (4294968858 - (500 + 1063))) then
+		return 4294967295;
+	end
+	v30, v31 = v30 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"], v31 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0 + 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 1066 - (68 + 997);
+	for v66 = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] do
+		local v67, v68 = v30 % (1272 - (226 + 1044)), v31 % (1 + 1);
+		v30, v31 = math.floor(v30 / (8 - 6)), math.floor(v31 / 2);
+		if ((v67 + v68) >= (1 - 0)) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = (440 - (145 + 293)) * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.bxor = function(v33, v34)
+	v33, v34 = v33 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"], v34 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = 0;
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = 431 - (44 + 386);
+	for v70 = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] do
+		local v71, v72 = v33 % (1488 - (998 + 488)), v34 % (1 + 1);
+		v33, v34 = math.floor(v33 / (119 - (32 + 85))), math.floor(v34 / (2 + 0));
+		if ((v71 + v72) == (1 + 0)) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"] + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+		end
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"] = (2 + 0) * TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["p%0"];
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["r%0"];
+end;
+bit32.lshift = function(v36, v37)
+	if (math.abs(v37) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"]) then
+		return 772 - (201 + 571);
+	end
+	v36 = v36 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	if (v37 < (957 - (892 + 65))) then
+		return math.floor(v36 * ((8 - 6) ^ v37));
+	else
+		return (v36 * (2 ^ v37)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	end
+end;
+bit32.rshift = function(v38, v39)
+	if (math.abs(v39) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"]) then
+		return 0;
+	end
+	v38 = v38 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	if (v39 > 0) then
+		return math.floor(v38 * ((2 + 0) ^ -v39));
+	else
+		return (v38 * ((4 - 2) ^ -v39)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	end
+end;
+bit32.arshift = function(v40, v41)
+	if (math.abs(v41) >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"]) then
+		return 0 - 0;
+	end
+	v40 = v40 % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	if (v41 > (0 - 0)) then
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"] = 350 - (87 + 263);
+		if (v40 >= (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"] / (182 - (67 + 113)))) then
+			TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"] - (2 ^ (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["N%0"] - v41));
+		end
+		return math.floor(v40 * ((4 - 2) ^ -v41)) + TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["add%0"];
+	else
+		return (v40 * ((2 + 0) ^ -v41)) % TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["P%0"];
+	end
+end;
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["mt%0"] = getrawmetatable(game);
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["oldNamecall%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["mt%0"]['__namecall'];
+setreadonly(TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["mt%0"], false);
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["BLOCKED_REMOTES%0"] = {SpawnCoin=true,SpamCoinRemote=true};
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["logRemotes%0"] = false;
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["mt%0"]['__namecall'] = newcclosure(function(v42, ...)
+	TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["method%0"] = getnamecallmethod();
+	if ((TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["method%0"] == "FireClient") or (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["method%0"] == "InvokeClient")) then
+		if TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["logRemotes%0"] then
+			warn("[Remote Fired]", v42:GetFullName());
+		end
+		if TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["BLOCKED_REMOTES%0"][v42['Name']] then
+			warn("[BLOCKED REMOTE]", v42:GetFullName());
+			return nil;
+		end
+	end
+	return TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["oldNamecall%0"](v42, ...);
+end);
+setreadonly(TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["mt%0"], true);
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["Workspace%0"] = game:GetService("Workspace");
+local function v9(v44)
+	if (v44:IsA("BasePart") and (v44['Name'] == "MoneyCoin")) then
+		v44['Anchored'] = true;
+		v44['CanCollide'] = false;
+		v44['Transparency'] = 1;
+		for v88, v89 in ipairs(v44:GetDescendants()) do
+			if (v89:IsA("ParticleEmitter") or v89:IsA("Trail") or v89:IsA("Beam")) then
+				v89['Enabled'] = false;
+			elseif (v89:IsA("Decal") or v89:IsA("Texture")) then
+				v89:Destroy();
+			end
+		end
+		v44['Parent'] = nil;
+	end
+end
+for v45, v46 in ipairs(TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["Workspace%0"]:GetDescendants()) do
+	v9(v46);
+end
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["Workspace%0"]['DescendantAdded']:Connect(function(v47)
+	task.defer(v9, v47);
+end);
+pcall(function()
+	settings()['Rendering']['QualityLevel'] = Enum['QualityLevel']['Level01'];
+end);
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["ReplicatedStorage%0"] = game:GetService("ReplicatedStorage");
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["donateRemote%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["ReplicatedStorage%0"]:WaitForChild("Donate_Money_Remotes"):WaitForChild("Give");
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["totalFires%0"] = (24 - 14) ^ (8 + 2);
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["batchSize%0"] = 59617 - 44617;
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["delayBetweenBatches%0"] = 0.05 - 0;
+TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["firedCount%0"] = 952 - (802 + 150);
+while TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["firedCount%0"] < TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["totalFires%0"] do
+	for v74 = 1, TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["batchSize%0"] do
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["args%0"] = {(-((1425 - (630 + 793)) - ((5 - 3) ^ -(93 - 41))) * (2 ^ (745 + 278)))};
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["donateRemote%0"]:FireServer(unpack(TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["args%0"]));
+		TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["firedCount%0"] = TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["firedCount%0"] + 1 + 0;
+		if (TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["firedCount%0"] >= TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["totalFires%0"]) then
+			break;
+		end
+	end
+	print("Fired " .. TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["firedCount%0"] .. " times so far...");
+	task.wait(TABLE_TableIndirection["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["v0%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["TABLE_TableIndirection%0"]["delayBetweenBatches%0"]);
+end
